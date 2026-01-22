@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista</title>
+</head>
+<body>
+  {% extends "base.html" %}
+  {% block title %}Lista | SuperTODO{% endblock %}
+
+  {% block content %}
+
+
+    <section class="task-list">
+      {% if tasks %}
+        <ul>
+          {% for task in tasks %}
+            <li class="task-item">
+              <span class="status">
+                {% if task.completed %}✅{% else %}❌{% endif %}
+              </span>
+              <a class="task-name" href="{{ '/tasks/' }}{{ task.slug }}/">{{ task.name }}</a>
+              <div class="task-actions">
+                <a href="{{ '/tasks/' }}{{ task.slug }}/toggle/">Cambiar estado</a> |
+                <a href="{{ '/tasks/' }}{{ task.slug }}/edit/">Editar</a> |
+                <button type="button"  onclick="window.location.href='{% url 'tasks:task-delete' task.slug %}'">Borrar</button> |
+                <button type="button"  onclick="window.location.href='{% url 'tasks:task-detail' task.slug %}'">Detalles</button> 
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty_post">Nada que hacer. ¡Enhorabuena!</p>
+      {% endif %}
+    </section>
+  {% endblock %}
+
+</body>
+</html>

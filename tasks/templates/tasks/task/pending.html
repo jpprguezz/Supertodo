@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Pendientes | SuperTODO{% endblock %}
+
+{% block content %}
+  <h3>Tareas pendientes</h3>
+
+  {% if tasks %}
+    <ul>
+      {% for task in tasks %}
+        <li>
+          ❌
+          <a href="{% url 'tasks:task-detail' task.slug %}">{{ task.name }}</a>
+          {% if task.description %}
+            <p>{{ task.description }}</p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty_post">Nada que hacer. ¡Enhorabuena!</p>
+  {% endif %}
+
+  <p>
+  <button type="button" onclick="window.location.href='{% url 'tasks:task-list' %}'">Volver a todas las tareas</button>
+  <button type="button" onclick="window.location.href='{% url 'tasks:task-list-completed' %}'">Ver tareas completadas</button>
+  </p>
+{% endblock %}
+

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ task.name }} | SuperTODO{% endblock %}
+
+{% block content %}
+  <h3>{{ task.name }}</h3>
+
+  <p>Estado: {% if task.completed %}Completada ✅{% else %}Pendiente ❌{% endif %}</p>
+
+  {% if task.description %}
+    <p>{{ task.description }}</p>
+  {% else %}
+    <p class="empty_post">Sin descripción.</p>
+  {% endif %}
+
+  <p>
+    <a href="{% url 'tasks:task-toggle' task.slug %}">Marcar/Desmarcar</a> |
+    <a href="{% url 'tasks:task-edit' task.slug %}">Editar</a> |
+    <a href="{% url 'tasks:task-delete' task.slug %}">Borrar</a>
+  </p>
+
+  <p><a href="{% url 'tasks:task-list' %}">Volver a la lista</a></p>
+{% endblock %}

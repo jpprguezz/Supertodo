@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Añadir tarea</title>
+</head>
+<body>
+
+  {% extends "base.html" %}
+{% block title %}Añadir tarea | SuperTODO{% endblock %}
+
+{% block content %}
+  <h3>Añadir tarea</h3>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <label for="task-name">Nombre</label><br>
+    <input id="task-name" type="text" name="name"><br><br>
+
+    <label for="task-description">Descripción</label><br>
+    <textarea id="task-description" name="description" rows="10" cols="80"></textarea><br><br>
+
+    <button type="submit">Enviar</button>
+    <button type="submit" onclick="window.location.href='{% url 'tasks:task-list' %}'" style="margin-left:12px;">Cancelar</button>
+  </form>
+{% endblock %}
+</body>
+</html>
+
+

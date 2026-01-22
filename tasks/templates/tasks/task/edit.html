@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Editar tarea | SuperTODO{% endblock %}
+
+{% block content %}
+  <h3>Editar tarea</h3>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+    <a href="{% url 'tasks:task-detail' task.slug %}">Cancelar</a>
+  </form>
+{% endblock %}

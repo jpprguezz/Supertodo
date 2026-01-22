@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Borrar tarea | SuperTODO{% endblock %}
+
+{% block content %}
+  <h3>Borrar tarea</h3>
+
+  <p>¿Seguro que quieres borrar la tarea "<strong>{{ task.name }}</strong>"?</p>
+  {% if task.description %}
+    <p>{{ task.description }}</p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {% if form %}
+      {{ form.as_p }}
+    {% endif %}
+    <button type="submit" style="background:#c62828;color:#fff;border:none;padding:8px 12px;border-radius:4px;"> > Borrar</button>
+    <button type="submit" <a href="{% url 'tasks:task-detail' task.slug %}" style="margin-left:8px;;border:none;padding:8px 12px;border-radius:4px;">> Cancelar</a></button>
+  </form>
+{% endblock %}

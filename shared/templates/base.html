@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if name %}{{ name }} | {% endif %}SuperTODO{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+  <div class="container">
+    {% block header %}{% include "header.html" %}{% endblock %}
+
+    <nav class="filters" style="margin-bottom:12px;">
+      <a href="{% url 'tasks:task-list' %}">Todas las tareas</a> |
+      <a href="{% url 'tasks:task-list-completed' %}">Completadas</a> |
+      <a href="{% url 'tasks:task-list-pending' %}">Pendientes</a> |
+      <a href="{% url 'tasks:task-add' %}">➕ Añadir tarea</a>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>
